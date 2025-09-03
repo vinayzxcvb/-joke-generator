@@ -1,38 +1,107 @@
-.App {
+/* --- Global Styles & Background --- */
+body {
+  background: #111827; /* Dark navy background */
+  color: #f9fafb;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* --- Main App Container --- */
+.app {
+  width: 90%;
+  max-width: 600px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* --- The Glass Card --- */
+.joke-card {
+  /* Glassmorphism Effect */
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  min-height: 250px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.joke-card:hover {
+  transform: translateY(-5px);
+}
+
+/* --- Joke Text Styling --- */
+.joke-setup {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #d1d5db; /* Light gray */
+  margin: 0 0 15px 0;
+}
+
+.joke-punchline {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #818cf8; /* Vibrant indigo */
+  margin: 0;
+}
+
+/* --- Error Message --- */
+.error {
+  font-size: 1.2rem;
+  color: #fca5a5; /* Light red */
+  font-weight: 600;
+}
+
+/* --- Button Styling --- */
+.new-joke-btn {
+  background: linear-gradient(90deg, #6366f1, #818cf8);
   color: white;
+  border: none;
+  border-radius: 50px; /* Pill shape */
+  padding: 15px 35px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 30px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
 }
 
-.App-link {
-  color: #61dafb;
+.new-joke-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.new-joke-btn:disabled {
+  background: #4b5563; /* Gray when disabled */
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+/* --- CSS Loading Spinner --- */
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #4f46e5; /* Indigo */
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
